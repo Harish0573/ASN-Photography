@@ -1,3 +1,4 @@
+import { GoogleMark } from '../components/GoogleMark';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BUSINESS, LOCAL_AREAS } from '../data/business';
 import venueCourtyardImg from '../assets/images/nagpur_heritage_courtyard_1798022673271.jpg';
@@ -27,6 +28,7 @@ export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 text-xs tracking-[0.04em] text-[#B8AFA0] hover:text-[#F5F1EA] transition-colors duration-200 whitespace-nowrap self-start lg:self-end"
           >
+            <GoogleMark />
             <span>Rajat Sankul 2, Ganeshpeth</span>
             <ArrowUpRight
               className="w-3.5 h-3.5 text-[#C8A86B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -94,6 +96,7 @@ export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1.5 py-2 text-xs tracking-[0.06em] text-[#F5F1EA] hover:text-[#D8BA80] transition-colors duration-200 whitespace-nowrap"
                 >
+                  <GoogleMark />
                   <span>Directions</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 text-[#D8BA80] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

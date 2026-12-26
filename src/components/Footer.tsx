@@ -1,3 +1,4 @@
+import { GoogleMark } from '../components/GoogleMark';
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { BUSINESS, LOCAL_AREAS } from '../data/business';
 import { SITE_ROUTES } from '../data/routes';
@@ -237,6 +238,7 @@ export function Footer({ onNavigate, onGetQuote, onBookDate }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[12px] text-[#E0A64B] hover:text-[#F8F4EC] transition-colors pt-0.5"
                 >
+                  <GoogleMark />
                   Open in Google Maps
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>

@@ -371,8 +371,9 @@ export function SignatureFilmstripShowcase({ onNavigate, onBookDate }: Signature
           <div className="lg:col-span-5">
             <div className="relative rounded-xl overflow-hidden bg-[#0B0907]">
               <img
-                src="/assets/aistudio/wed3_7c71338a.jpg"
-                alt="Intimate bridal eyes, monochrome smile, lipstick close-up, and nath detail filmstrip by ASN Photography Memories"
+                src="/assets/asn/bridal-details.webp"
+                loading="lazy"
+                alt="Four bridal portraits showing jewellery, flowers and henna"
                 className="w-full h-auto block"
               />
             </div>
@@ -414,13 +415,14 @@ export function SignatureFilmstripShowcase({ onNavigate, onBookDate }: Signature
 
             <div className="group relative w-full max-w-lg rounded-xl overflow-hidden bg-[#0B0907]">
               <img
-                src="/assets/aistudio/wed4_9516f83c.jpg"
-                alt="Smiling Indian bride and groom framed through a glowing golden wedding ring by ASN Photography Memories"
+                src="/assets/asn/a-forehead-kiss.webp"
+                loading="lazy"
+                alt="Groom kissing the bride in a pink embroidered veil"
                 className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0907]/85 via-[#0B0907]/30 to-transparent flex items-end p-5 sm:p-6">
                 <p className="text-[11px] tracking-[0.2em] uppercase text-[#E8B865] whitespace-nowrap">
-                  Signature Ring Portrait · Nagpur
+                  Wedding Portrait · Vaishnavi &amp; Shriram
                 </p>
               </div>
             </div>

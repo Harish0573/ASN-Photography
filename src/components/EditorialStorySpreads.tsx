@@ -111,7 +111,7 @@ export function EditorialGraceSpread({
                 {storyText}
               </p>
               <span className="mt-3.5 inline-block text-[10px] tracking-[0.26em] uppercase text-[#E8B865] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
-                {feature.item.category} · {feature.item.location}
+                {[feature.item.category, feature.item.location].filter(Boolean).join(' · ')}
               </span>
             </div>
           </button>
@@ -268,7 +268,7 @@ export function EditorialMeantToBeSpread({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0907]/75 via-transparent to-transparent flex items-end p-5">
                 <p className="text-[11px] tracking-[0.22em] uppercase text-[#E8B865]">
-                  {venueWide.item.location} · {venueWide.item.category}
+                  {[venueWide.item.location, venueWide.item.category].filter(Boolean).join(' · ')}
                 </p>
               </div>
             </button>

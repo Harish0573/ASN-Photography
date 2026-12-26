@@ -23,38 +23,14 @@ function getPortfolioIndex(id: string): number {
   return idx >= 0 ? idx : 0;
 }
 
-const EDITORIAL_SPANS = [
-  'md:col-span-7',
-  'md:col-span-5',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-5',
-  'md:col-span-7',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-7',
-  'md:col-span-5',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-6',
-  'md:col-span-6',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-];
 
 function StoryCard({
   item,
   spanClass,
-  tall = false,
   onOpenLightbox,
 }: {
   item: PortfolioItem;
   spanClass: string;
-  tall?: boolean;
   onOpenLightbox: (index: number) => void;
 }) {
   const globalIdx = getPortfolioIndex(item.id);
@@ -63,7 +39,7 @@ function StoryCard({
       type="button"
       data-card-media="true"
       onClick={() => onOpenLightbox(globalIdx)}
-      className={`group relative h-[280px] lg:h-[380px] w-full ${spanClass} overflow-hidden rounded-xl bg-[#14100C] p-0 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99F44]`}
+      className={`group relative aspect-[4/5] w-full ${spanClass} overflow-hidden rounded-xl bg-[#14100C] p-0 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99F44]`}
     >
       <SmartImage
         src={item.image}
@@ -72,7 +48,7 @@ function StoryCard({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0907]/90 via-[#0B0907]/20 to-transparent flex flex-col justify-end p-5 sm:p-6">
         <p className="text-label-fluid text-[#E8B865]">
-          {item.category} · {item.location} · {item.year}
+          {[item.category, item.location, item.year].filter(Boolean).join(' · ')}
         </p>
         <h3 className="font-display text-[clamp(18px,1.8vw,20px)] font-light text-[#F8F4EC] mt-1 leading-snug">
           {item.title}
@@ -343,14 +319,11 @@ export function PortfolioPage({
 
           {selected === 'All' ? (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-              {filtered.map((item, idx) => (
+              {filtered.map((item) => (
                 <StoryCard
                   key={item.id}
                   item={item}
-                  spanClass={EDITORIAL_SPANS[idx] ?? 'md:col-span-4'}
-                  tall={
-                    EDITORIAL_SPANS[idx] === 'md:col-span-7' || EDITORIAL_SPANS[idx] === 'md:col-span-5'
-                  }
+                  spanClass="md:col-span-4"
                   onOpenLightbox={onOpenLightbox}
                 />
               ))}
@@ -358,7 +331,7 @@ export function PortfolioPage({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {filtered.map((item) => (
-                <StoryCard key={item.id} item={item} spanClass="" tall onOpenLightbox={onOpenLightbox} />
+                <StoryCard key={item.id} item={item} spanClass="" onOpenLightbox={onOpenLightbox} />
               ))}
             </div>
           )}

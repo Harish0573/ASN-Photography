@@ -98,7 +98,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, onEnquire
         <div>
           <h3 className="font-display text-2xl text-[#F5F0E6]">{item.title}</h3>
           <p className="text-xs text-[#B5AC9E] mt-1">
-            {item.couple} · {item.location} · {item.year} · {item.lensNote}
+            {[item.couple, item.location, item.year, item.lensNote].filter(Boolean).join(' · ') || item.category}
           </p>
         </div>
         <button

@@ -89,7 +89,7 @@ export function ServicePageTemplate({
                 src={content.heroImage}
                 alt={content.heroAlt}
                 loading="eager"
-                className="w-full h-full object-cover"
+                className={content.heroImage.startsWith('/assets/asn/') ? 'w-full h-full object-cover object-[50%_25%]' : 'w-full h-full object-cover'}
               />
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { GoogleMark } from '../components/GoogleMark';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -88,6 +89,7 @@ export function ContactPage({ breadcrumbs, onNavigate, onBookDate }: ContactPage
                 rel="noopener noreferrer"
                 className="mt-6 pt-4 border-t border-[#2C251D] inline-flex items-center gap-1.5 text-xs font-medium text-[#E8B865] hover:text-[#F8F4EC] transition-colors"
               >
+                <GoogleMark />
                 Open in Google Maps
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
@@ -220,6 +222,7 @@ export function ContactPage({ breadcrumbs, onNavigate, onBookDate }: ContactPage
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#D99F44]/55 text-xs font-medium text-[#E8B865] rounded-full hover:bg-[#D99F44] hover:text-[#0B0907] transition-colors whitespace-nowrap shrink-0"
               >
+                <GoogleMark />
                 Directions
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>

@@ -1,3 +1,4 @@
+import { GoogleStudioLink } from '../components/GoogleMark';
 import { useState } from 'react';
 import { CLIENT_REVIEWS, type ClientReview } from '../data/business';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -32,6 +33,7 @@ export function ReviewsPage({ breadcrumbs, onNavigate, onBookDate }: ReviewsPage
             <h1 className="font-display text-4xl sm:text-6xl font-semibold text-[#F5F0E6] mt-2">
               Client Reviews
             </h1>
+              <GoogleStudioLink />
           </div>
 
           <div className="mt-8 flex flex-wrap gap-2">

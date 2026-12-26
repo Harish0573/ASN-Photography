@@ -6,17 +6,17 @@ Place approved original photos here. JPG, JPEG, WebP, AVIF and PNG files are sup
 - 04.jpg — Pre-Wedding
 - 05.jpg — Destination Weddings
 - 06.jpg — Haldi
-- 07.jpg — Mehendi
+- 07.jpg — Traditional
 - 08.jpg — Engagement
 - 09.jpg — Reception
 - 10.jpg — Cinematic Films
 - 11.jpg — Pre-Wedding
 - 12.jpg — Candid
-- 13.jpg — Reception
+- 13.jpg — Pre-Wedding
 - 14.jpg — Destination Weddings
 - 15.jpg — Cinematic Films
 - 16.jpg — Wedding
-- 17.jpg — Haldi
+- 17.jpg — Pre-Wedding
 - 18.jpg — Traditional
-- 19.jpg — Engagement
+- 19.jpg — Wedding
 - 20.jpg — Mehendi

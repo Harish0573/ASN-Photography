@@ -1,3 +1,4 @@
+import { GoogleMark } from '../components/GoogleMark';
 import { ArrowUpRight, Clock, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS } from '../data/business';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -108,6 +109,7 @@ export function AboutPage({ mode, breadcrumbs, onNavigate, onBookDate }: AboutPa
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs text-[#E8B865] hover:text-[#F8F4EC] mt-2.5 transition-colors"
                     >
+                      <GoogleMark />
                       Open in Google Maps
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
