@@ -39,7 +39,7 @@ export function HomePage({ onNavigate, onBookDate, onGetQuote, onOpenLightbox }:
           </div>
 
           <div className="relative z-10 max-w-[1200px] w-[92%] mx-auto pt-28 pb-20 text-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F4EC]/15 backdrop-blur-md text-[#F8F4EC] text-[9px] sm:text-[9.5px] font-medium uppercase tracking-[0.11em] leading-none mb-3">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E8B865]/30 bg-[#1B1611]/65 text-[#F2D397] text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.08em] leading-none mb-3">
               <span className="w-1 h-1 rounded-full bg-[#E8B865] shrink-0" aria-hidden="true" />
               Serving Nagpur &amp; Destination Venues
             </div>
@@ -64,17 +64,10 @@ export function HomePage({ onNavigate, onBookDate, onGetQuote, onOpenLightbox }:
               across Nagpur and destination venues.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => onBookDate()}
-                className="text-btn-fluid inline-flex items-center justify-center gap-2 px-7 bg-[#D99F44] text-[#0B0907] font-semibold uppercase tracking-[0.08em] rounded-full hover:bg-[#E8B865] transition-colors whitespace-nowrap cursor-pointer"
-              >
-                Book Your Date
-              </button>
+            <div className="mt-7 flex justify-center">
               <a
                 href={BUSINESS.phoneHref}
-                className="group text-btn-fluid inline-flex items-center justify-center gap-2.5 bg-[#1B1611]/75 backdrop-blur-md text-[#F8F4EC] font-normal rounded-full hover:bg-[#D99F44] hover:text-[#0B0907] transition-colors whitespace-nowrap tabular-nums"
+                className="group text-btn-fluid inline-flex items-center justify-center gap-2.5 px-6 border border-[#E8B865]/25 bg-[#1B1611]/75 backdrop-blur-md text-[#F8F4EC] font-normal rounded-full hover:bg-[#D99F44] hover:text-[#0B0907] transition-colors whitespace-nowrap tabular-nums"
               >
                 <Phone
                   className="w-4 h-4 text-[#E8B865] group-hover:text-[#0B0907] transition-colors"
