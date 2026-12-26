@@ -38,9 +38,6 @@ export function PackagesSection({ onGetQuote }: PackagesSectionProps) {
               Simple Packages, Custom Pricing
             </h2>
           </div>
-          <p className="text-[13px] lg:text-sm text-[#A79E90] max-w-sm leading-relaxed">
-            Tailored coverage. Custom quotes for your dates.
-          </p>
         </div>
 
         <div className="h-px w-full bg-[#F5F1EA]/12" aria-hidden="true" />
@@ -176,15 +173,6 @@ export function PackagesSection({ onGetQuote }: PackagesSectionProps) {
             <ChevronRight size={19} aria-hidden="true" />
           </button>
         </div>
-
-        <div className="h-px w-full bg-[#F5F1EA]/12" aria-hidden="true" />
-        <p className="text-xs text-[#8E8578] mt-3 min-[1400px]:mt-4 tracking-[0.02em]">
-          Custom pricing
-          <span className="mx-2 text-[#C8A86B]/70" aria-hidden="true">
-            ·
-          </span>
-          Based on dates, venue &amp; functions.
-        </p>
       </div>
     </section>
   );
