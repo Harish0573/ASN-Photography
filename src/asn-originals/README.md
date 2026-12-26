@@ -1,0 +1,22 @@
+Place approved original photos here. JPG, JPEG, WebP, AVIF and PNG files are supported. Numbered files replace the corresponding portfolio and album image. Use hero.jpg for the opening background or let it follow 01.jpg. Use the matching two-digit number as a filename, with one photo per number. Refresh your preview after changing photos and rebuild for publication. All photos included in this folder are public when the website is published.
+
+- 01.jpg — Wedding
+- 02.jpg — Candid
+- 03.jpg — Traditional
+- 04.jpg — Pre-Wedding
+- 05.jpg — Destination Weddings
+- 06.jpg — Haldi
+- 07.jpg — Mehendi
+- 08.jpg — Engagement
+- 09.jpg — Reception
+- 10.jpg — Cinematic Films
+- 11.jpg — Pre-Wedding
+- 12.jpg — Candid
+- 13.jpg — Reception
+- 14.jpg — Destination Weddings
+- 15.jpg — Cinematic Films
+- 16.jpg — Wedding
+- 17.jpg — Haldi
+- 18.jpg — Traditional
+- 19.jpg — Engagement
+- 20.jpg — Mehendi
