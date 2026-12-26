@@ -418,13 +418,13 @@ export function HomePage({ onNavigate, onBookDate, onGetQuote, onOpenLightbox }:
 
       <section
         id="faq-home"
-        className="scroll-mt-14 lg:scroll-mt-[88px] py-[50px] lg:py-[80px] flex flex-col justify-center bg-[#090807]"
+        className="scroll-mt-14 lg:scroll-mt-[88px] py-8 lg:py-12 flex flex-col justify-center bg-[#090807]"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 min-[1400px]:pb-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 sm:pb-4">
             <div className="max-w-2xl">
-              <p className="text-label-fluid text-[#C8A86B]">Common Questions</p>
-              <h2 className="font-display text-section-fluid font-light text-[#F5F1EA] mt-2 text-balance tracking-[-0.01em]">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#C8A86B]">Common Questions</p>
+              <h2 className="font-display text-[24px] sm:text-[28px] lg:text-[32px] leading-tight font-light text-[#F5F1EA] mt-2 text-balance tracking-[-0.01em]">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -462,17 +462,17 @@ export function HomePage({ onNavigate, onBookDate, onGetQuote, onOpenLightbox }:
                     onClick={() => setOpenFaqId(expanded ? '' : faq.id)}
                     className="group w-full text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A86B]"
                   >
-                    <span className="flex items-center justify-between gap-6 py-4 lg:py-[15px] min-[1400px]:py-5 px-1">
-                      <span className="flex items-baseline gap-4 sm:gap-7 min-w-0">
+                    <span className="flex items-center justify-between gap-3 min-h-11 py-2.5 sm:py-3 px-1">
+                      <span className="flex items-baseline gap-3 sm:gap-4 min-w-0">
                         <span
-                          className={`text-[11px] tracking-[0.08em] tabular-nums shrink-0 transition-colors duration-200 ${
+                          className={`w-4 text-[10px] tracking-[0.06em] tabular-nums shrink-0 transition-colors duration-200 ${
                             expanded ? 'text-[#D8BA80]' : 'text-[#7D756A] group-hover:text-[#D8BA80]'
                           }`}
                         >
                           0{idx + 1}
                         </span>
                         <span
-                          className={`font-display text-[21px] sm:text-[24px] lg:text-[25px] font-light leading-snug transition-colors duration-200 ${
+                          className={`font-display text-[17px] sm:text-[18px] lg:text-[20px] font-normal leading-snug transition-colors duration-200 ${
                             expanded ? 'text-[#F5F1EA]' : 'text-[#DED8CD] group-hover:text-[#F5F1EA]'
                           }`}
                         >
@@ -496,7 +496,7 @@ export function HomePage({ onNavigate, onBookDate, onGetQuote, onOpenLightbox }:
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="text-sm sm:text-[15px] text-[#B5AC9E] leading-relaxed pl-8 sm:pl-12 pr-6 pb-4 min-[1400px]:pb-5 max-w-3xl">
+                      <p className="text-[13px] sm:text-sm text-[#B5AC9E] leading-relaxed pl-7 sm:pl-8 pr-6 pb-3 max-w-3xl">
                         {faq.answer}
                       </p>
                     </div>

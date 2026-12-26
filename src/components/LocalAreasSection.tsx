@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { GoogleMark } from '../components/GoogleMark';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { BUSINESS, LOCAL_AREAS } from '../data/business';
 import venueCourtyardImg from '../assets/images/nagpur_heritage_courtyard_1798022673271.jpg';
 
@@ -8,16 +9,20 @@ interface LocalAreasSectionProps {
 }
 
 export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
+  const [expanded, setExpanded] = useState(false);
+  const locations = [...LOCAL_AREAS, 'Outside Nagpur · Destination'];
+  const visibleLocations = expanded ? locations : locations.slice(0, 5);
+
   return (
     <section
       id="areas-served"
-      className="scroll-mt-14 lg:scroll-mt-[88px] py-[50px] lg:py-[80px] flex flex-col justify-center bg-[#090807]"
+      className="scroll-mt-14 lg:scroll-mt-[88px] py-8 lg:py-12 flex flex-col justify-center bg-[#090807]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 lg:pb-3 min-[1400px]:pb-4">
           <div className="max-w-2xl">
-            <p className="text-label-fluid text-[#C8A86B]">Locations &amp; Atelier</p>
-            <h2 className="font-display text-section-fluid font-light text-[#F5F1EA] mt-1.5 text-balance tracking-[-0.01em]">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#C8A86B]">Locations &amp; Atelier</p>
+            <h2 className="font-display text-[24px] sm:text-[28px] lg:text-[32px] leading-tight font-light text-[#F5F1EA] mt-1.5 text-balance tracking-[-0.01em]">
               Wedding Photographer Across Nagpur
             </h2>
           </div>
@@ -37,10 +42,10 @@ export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
           </a>
         </div>
 
-        <div className="h-px w-full bg-[#F5F1EA]/12 mb-7 lg:mb-4 min-[1400px]:mb-6" aria-hidden="true" />
+        <div className="h-px w-full bg-[#F5F1EA]/12 mb-4" aria-hidden="true" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 min-[1400px]:gap-12 items-stretch">
-          <div className="lg:col-span-5 relative overflow-hidden rounded-[2px] bg-[#100E0C] min-h-[500px] sm:min-h-[540px] lg:min-h-0 flex flex-col justify-end">
+          <div className="lg:col-span-5 relative overflow-hidden rounded-[2px] bg-[#100E0C] min-h-[320px] lg:min-h-[300px] flex flex-col justify-end">
             <img
               src={venueCourtyardImg}
               alt="Candlelit heritage Indian wedding courtyard photographed at dusk by ASN Photography Memories"
@@ -53,9 +58,9 @@ export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
               className="absolute inset-0 bg-gradient-to-t from-[#090807] via-[#090807]/82 via-[42%] to-[#090807]/10"
             />
 
-            <div className="relative z-10 p-6 lg:p-5 min-[1400px]:p-7">
-              <p className="text-label-fluid text-[#D8BA80]">Ganeshpeth Studio</p>
-              <h3 className="font-display text-3xl lg:text-[28px] min-[1400px]:text-[34px] font-light text-[#F5F1EA] mt-1 leading-tight">
+            <div className="relative z-10 p-5">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#D8BA80]">Ganeshpeth Studio</p>
+              <h3 className="font-display text-2xl lg:text-[26px] font-light text-[#F5F1EA] mt-1 leading-tight">
                 Nagpur &amp; Destination
               </h3>
               <p className="text-sm lg:text-[13px] min-[1400px]:text-sm text-[#D6CEC2]/92 mt-1.5 leading-relaxed max-w-sm">
@@ -107,63 +112,48 @@ export function LocalAreasSection({ onEnquireArea }: LocalAreasSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pb-2.5 min-[1400px]:pb-3 shadow-[inset_0_-1px_0_rgba(245,241,234,0.14)]">
-              <p className="text-label-fluid text-[#C8A86B]">Service Directory</p>
-              <p className="text-xs text-[#9C9385]">Select a locality to enquire</p>
+          <div className="lg:col-span-7">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-2">
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#C8A86B]">Service Directory</p>
+              <p className="text-xs text-[#B5AC9E]">Select a locality to enquire</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-10 flex-1 content-start">
-              {LOCAL_AREAS.map((area, index) => {
-                const numeral = String(index + 1).padStart(2, '0');
+            <div id="service-locations" className={expanded ? 'grid sm:grid-cols-2 gap-x-8' : 'grid'}>
+              {visibleLocations.map((area, index) => {
+                const destination = index === LOCAL_AREAS.length;
                 return (
                   <button
                     key={area}
                     type="button"
                     data-card-media="true"
-                    onClick={() => onEnquireArea(`Wedding Photography in ${area}, Nagpur`)}
-                    className="group w-full text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A86B] transition-colors duration-200 shadow-[inset_0_-1px_0_rgba(245,241,234,0.09)] hover:shadow-[inset_0_-1px_0_rgba(200,168,107,0.55)]"
+                    onClick={() => onEnquireArea(destination
+                      ? 'Destination Wedding Photography'
+                      : `Wedding Photography in ${area}, Nagpur`)}
+                    className="group flex items-center gap-3 min-h-11 py-2 px-1 border-b border-white/[0.07] text-left cursor-pointer text-[#EDE7DC] hover:text-[#D8BA80] focus-visible:outline-[#D8BA80]"
                   >
-                    <span className="flex items-center justify-between gap-3 py-3.5 lg:py-[10px] min-[1400px]:py-[14px] px-1">
-                      <span className="flex items-baseline gap-3.5 min-w-0">
-                        <span className="text-[11px] tracking-[0.08em] text-[#7D756A] group-hover:text-[#D8BA80] tabular-nums transition-colors duration-200 shrink-0">
-                          {numeral}
-                        </span>
-                        <span className="font-display text-[20px] lg:text-[18px] min-[1400px]:text-[21px] font-light text-[#EDE7DC] group-hover:text-[#FFFFFF] leading-tight transition-colors duration-200">
-                          {area}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 text-[#7D756A]/65 group-hover:text-[#D8BA80] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-200"
-                        aria-hidden="true"
-                      />
+                    <span aria-hidden="true" className="text-[10px] tabular-nums text-[#A99B84]">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
+                    <span className="font-display text-[17px] sm:text-[18px] leading-tight">{area}</span>
+                    <ArrowUpRight className="ml-auto size-3.5 shrink-0 text-[#A99B84] group-hover:text-[#D8BA80]" aria-hidden="true" />
                   </button>
                 );
               })}
+            </div>
 
+            {locations.length > 5 && (
               <button
                 type="button"
+                aria-expanded={expanded}
+                aria-controls="service-locations"
                 data-card-media="true"
-                onClick={() => onEnquireArea('Destination Wedding Photography')}
-                className="group w-full text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A86B] transition-colors duration-200 shadow-[inset_0_-1px_0_rgba(200,168,107,0.38)] hover:shadow-[inset_0_-1px_0_rgba(216,186,128,0.85)]"
+                onClick={() => setExpanded(value => !value)}
+                className="ml-auto flex min-h-11 items-center gap-1 px-1 text-[13px] text-[#D8BA80] hover:text-white cursor-pointer focus-visible:outline-[#D8BA80]"
               >
-                <span className="flex items-center justify-between gap-3 py-3.5 lg:py-[10px] min-[1400px]:py-[14px] px-1">
-                  <span className="flex items-baseline gap-3.5 min-w-0">
-                    <span className="text-[11px] tracking-[0.08em] text-[#C8A86B] tabular-nums shrink-0">
-                      18
-                    </span>
-                    <span className="font-display text-[20px] lg:text-[18px] min-[1400px]:text-[21px] font-light italic text-[#D8BA80] group-hover:text-[#F5F1EA] leading-tight transition-colors duration-200">
-                      Outside Nagpur &middot; Destination
-                    </span>
-                  </span>
-                  <ArrowRight
-                    className="w-3.5 h-3.5 text-[#D8BA80] group-hover:translate-x-1 shrink-0 transition-transform duration-200"
-                    aria-hidden="true"
-                  />
-                </span>
+                {expanded ? 'Less' : 'More'}
+                <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} />
               </button>
-            </div>
+            )}
           </div>
         </div>
       </div>
