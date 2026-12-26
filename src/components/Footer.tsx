@@ -303,14 +303,7 @@ export function Footer({ onNavigate, onGetQuote, onBookDate }: FooterProps) {
             >
               Contact
             </a>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#E8B865] transition-colors"
-            >
-              XML Sitemap
-            </a>
+            
           </div>
 
           <p>
